@@ -4,7 +4,7 @@
     Los datos están en la variable `evento`, al principio de web/default.html.twig:
     para cambiar de evento se editan allí; para ocultarlo, visible: false.
     Se oculta solo al día siguiente de la fecha `hasta`.
-    Estilos: css/web/default/evento.css. Cartel: images/web/default/bands/evento/<imagen>.jpg (640 px de ancho).
+    Estilos: css/web/default/evento.css. Cartel: images/web/default/bands/evento/<imagen>.jpg (640 px de ancho; su alto en px va en `alto`).
     El cartel no es un enlace: solo crece un poco al pasar el ratón por encima.
 #}
 {% if evento is defined and evento.visible and date(evento.hasta ~ ' 23:59:59') >= date() %}
@@ -12,7 +12,7 @@
     <section class="evento" id="evento" aria-labelledby="evento-titulo">
         <div class="container evento__grid">
             <div class="evento__cartel">
-                <img src="{{ evento_img }}.jpg" width="640" height="906" loading="lazy"
+                <img src="{{ evento_img }}.jpg" width="640" height="{{ evento.alto|default(906) }}" loading="lazy"
                      alt="Cartel del {{ evento.nombre }}" />
             </div>
             <div class="evento__info">
