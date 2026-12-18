@@ -1,13 +1,12 @@
 {#
     Bloque común "Próxima feria o evento". Sale en todas las páginas, encima del pie, salvo en las
     que lo incluyen ellas mismas en otro sitio (ponen {% set evento_en_pagina = true %}; p. ej. el inicio, encima de los sellos).
-    Los datos están en la variable `evento`, al principio de web/default.html.twig:
-    para cambiar de evento se editan allí; para ocultarlo, visible: false.
-    Se oculta solo al día siguiente de la fecha `hasta`.
+    Los datos están en la lista `eventos`, al principio de web/default.html.twig, que deja en `evento`
+    el primero visible que no ha terminado; al día siguiente de su `hasta` pasa solo al siguiente.
     Estilos: css/web/default/evento.css. Cartel: images/web/default/bands/evento/<imagen>.jpg (640 px de ancho; su alto en px va en `alto`).
     El cartel no es un enlace: solo crece un poco al pasar el ratón por encima.
 #}
-{% if evento is defined and evento.visible and date(evento.hasta ~ ' 23:59:59') >= date() %}
+{% if evento is defined and evento %}
     {% set evento_img = '/assets/images/web/' ~ config.website_skin ~ '/bands/evento/' ~ evento.imagen %}
     <section class="evento" id="evento" aria-labelledby="evento-titulo">
         <div class="container evento__grid">

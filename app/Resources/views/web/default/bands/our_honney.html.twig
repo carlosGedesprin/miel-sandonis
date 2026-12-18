@@ -63,7 +63,7 @@
 
 <!-- DÓNDE ENCONTRARLA -->
 {# El enlace "Ver la próxima feria" solo sale si el bloque de evento está visible (misma condición que bands/_evento.html.twig) #}
-{% set hay_evento = evento is defined and evento.visible and date(evento.hasta ~ ' 23:59:59') >= date() %}
+{% set hay_evento = evento is defined and evento %}
 <section class="donde" aria-labelledby="donde-titulo">
     <div class="container">
         <h2 class="donde__titulo" id="donde-titulo">Dónde encontrarla</h2>

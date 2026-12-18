@@ -34,21 +34,38 @@
 
 {#
     Próxima feria o evento: bloque común encima del pie (bands/_evento.html.twig).
-    - Para cambiarlo, editar estos datos y dejar el cartel en images/web/default/bands/evento/
-      como <imagen>.jpg (640 px de ancho).
-    - Para ocultarlo, visible: false. Además se oculta solo al día siguiente de `hasta` (AAAA-MM-DD).
+    - Los eventos van en la lista `eventos`, por orden de fecha. Se muestra el primero visible
+      que no haya terminado: al día siguiente de su `hasta` (AAAA-MM-DD) pasa solo al siguiente.
+    - Para añadir uno, se añade a la lista y se deja el cartel en images/web/default/bands/evento/
+      como <imagen>.jpg (640 px de ancho; su alto en px va en `alto`). Los que ya pasaron se pueden quitar.
+    - Para ocultar uno, visible: false. Si no queda ninguno vigente, no sale el bloque.
 #}
-{% set evento = {
-    'visible': true,
-    'hasta':   '2026-12-20',
-    'imagen':  'mercado-navideno-penaflor-de-hornija-2026',
-    'alto':    959,
-    'nombre':  'II Mercado Navideño de Peñaflor de Hornija',
-    'texto':   'Mercado navideño con productores, artesanos y comercios de la zona, ideas para regalar y ambiente navideño. Estaremos con nuestra miel de los pinares de Portillo.',
-    'donde':   'Polideportivo Municipal, Peñaflor de Hornija (Valladolid)',
-    'cuando':  'Domingo 20 de diciembre',
-    'horario': ['De 11:00 a 20:00']
-} %}
+{% set eventos = [
+    {
+        'visible': true,
+        'hasta':   '2026-12-20',
+        'imagen':  'mercado-navideno-penaflor-de-hornija-2026',
+        'alto':    959,
+        'nombre':  'II Mercado Navideño de Peñaflor de Hornija',
+        'texto':   'Mercado navideño con productores, artesanos y comercios de la zona, ideas para regalar y ambiente navideño. Estaremos con nuestra miel de los pinares de Portillo.',
+        'donde':   'Polideportivo Municipal, Peñaflor de Hornija (Valladolid)',
+        'cuando':  'Domingo 20 de diciembre',
+        'horario': ['De 11:00 a 20:00']
+    },
+    {
+        'visible': true,
+        'hasta':   '2026-12-23',
+        'imagen':  'mercado-navideno-cuellar-2026',
+        'alto':    800,
+        'nombre':  'Mercado Navideño de Cuéllar',
+        'texto':   'Puestos de artesanía, alimentación, productos locales, comercios y asociaciones, con caldo solidario (1 €) a beneficio de la Asociación Fibromialgia Cuéllar y Tierra de Pinares. Estaremos con nuestra miel de los pinares de Portillo.',
+        'donde':   'Paseos de San Francisco, Cuéllar (Segovia)',
+        'cuando':  'Miércoles 23 de diciembre',
+        'horario': ['Desde las 18:00', 'A las 19:30: pasacalles de Papá Noel con la Banda Municipal de Música']
+    }
+] %}
+{# Evento vigente: el primero visible que no ha terminado (null si no hay ninguno) #}
+{% set evento = eventos|filter(e => e.visible and date(e.hasta ~ ' 23:59:59') >= date())|first %}
 
 {# Redes sociales: solo se usan las que tengan una URL real (se descartan los valores genéricos de relleno) #}
 {% set placeholder_socials = ['https://facebook.com', 'https://facebook.com/', 'https://instagram.com', 'https://instagram.com/', 'https://twitter.com', 'https://twitter.com/', 'https://linkedin.com', 'https://linkedin.com/', 'https://youtube.com', 'https://youtube.com/', 'https://pinterest.com', 'https://pinterest.com/', 'https://www.skype.com'] %}
